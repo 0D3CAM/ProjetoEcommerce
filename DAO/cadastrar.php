@@ -31,7 +31,7 @@
                 }
         }
 
-                public function cadastrarEndereco(Conexao $conexao,
+        public function cadastrarEndereco(Conexao $conexao,
                                             string $logradouro,
                                             int    $numero,
                                             string $telefone,
@@ -56,5 +56,33 @@
                     echo "<br><br>Algo deu errado!<br><br>" .$erro;
                 }
         }
+        public function cadastrarProduto(Conexao $conexao,
+                                            string $nome,
+                                            string $descricao,
+                                            float $preco,
+                                            string $categoria,
+                                            string $colecao,
+                                            string $imagemFrente,
+                                            string $imagemCostas,
+                                            string $ativo)
+        {
+                try
+                {
+                    $conn = $conexao->conectar();//conectando com o BD
+                    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);//HASH SENHA
+                    $sql = "insert into produto(codigo,nome,descricao,preco,categoria,colecao,imagemFrente,imagemCostas,ativo) 
+                            values('','$nome','$descricao','$preco','$categoria','$colecao','$imagemFrente','$imagemCostas','$ativo')";//Comando para o BD
+                    $result = mysqli_query($conn,$sql);//Executar 
+
+                    if($result){
+                        return "<br><br>Cadastrado com Sucesso!";
+                    }
+                    return "<br><br>Não Cadastrado";
+                }
+
+                catch(Exception $erro){
+                    echo "<br><br>Algo deu errado!<br><br>" .$erro;
+                }
+        }       
     }
 ?>
