@@ -66,10 +66,10 @@
                                             string $imagemCostas,
                                             string $ativo)
         {
+            $ativo = 1;
                 try
                 {
                     $conn = $conexao->conectar();//conectando com o BD
-                    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);//HASH SENHA
                     $sql = "insert into produto(codigo,nome,descricao,preco,categoria,colecao,imagemFrente,imagemCostas,ativo) 
                             values('','$nome','$descricao','$preco','$categoria','$colecao','$imagemFrente','$imagemCostas','$ativo')";//Comando para o BD
                     $result = mysqli_query($conn,$sql);//Executar 

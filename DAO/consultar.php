@@ -43,7 +43,7 @@
                 }
                 return "Login e/ou senha incorretos!";
             }
-            catch (\Exception $erro) {
+            catch (Exception $erro) {
                 return "<br><br>Algo deu errado!<br><br>$erro";
             }
         }
@@ -71,7 +71,15 @@
             }
         }
         
-        public function ConsultarDados(int $)
+        public function ConsultarDados(Conexao $conexao, int $codigo){
+            try{
+                $conn = $conexao->conectar();
+
+            }
+            catch(Exception $erro){
+                return "<br><br>Algo deu errado!<br><br>$erro";
+            }
+        }
         
     }
 
