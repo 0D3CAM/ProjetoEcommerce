@@ -1,0 +1,42 @@
+TUDO FEITO
+4 DA MANHA
+EU NAO AGUENTO MAIS O SENAC
+
+
+Gabriel{
+- precisa fazer a parte do site de carrinho e redirecionar pra cadastro de endereço e infos de pagamento
+
+(deixa eu fazer a parte de pagamento pq precisa de api e back end)
+
+
+dia 97347 ainda falta fazer:
+
+- minhaCont.php
+- finalizar pagamento
+- api: $aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OmUzZDQ5YmE1LTMzZGYtNDNkNC04ZThiLWZmMzc3MTlhMmIxODo6JGFhY2hfMmJkM2FjYTctNjUzZS00NTM5LThlNDQtODAyNzE4MzQzODll
+- cadastro de endereço: feito
+
+}
+
+
+CARTAO PARA TESTAR:
+
+Número: 4444 0000 0000 1111 (ou 5453 0100 0000 0007)
+
+Nome: Qualquer nome
+
+Validade: Qualquer data futura (ex: 12/29)
+
+CVV: Qualquer 3 dígitos (ex: 123)
+
+Para testar erro / cartão recusado:
+
+Número: 4444 0000 0000 2222 (mesmos dados no resto)
+
+CPF: 497.815.940-71
+Lucas{oii
+
+blz to tentado colocar o carrosel no site mais pare
+
+
+}

@@ -24,6 +24,18 @@
             }
         }
 
+        function consultarTodosClientes(Conexao $conexao){
+            try{
+                $conn = $conexao->conectar();
+                $sql = "select * from cliente";
+                $result = mysqli_query($conn, $sql);
+                return $result;
+            }
+            catch(Exception $erro){
+                return false;
+            }
+        }
+
         public function realizarLogin(Conexao $conexao, string $email, string $senha)
         {
             try {
@@ -71,16 +83,50 @@
             }
         }
         
-        public function ConsultarDados(Conexao $conexao, int $codigo){
-            try{
+        public function consultarTotal(Conexao $conexao, string $sql)
+        {
+            try {
                 $conn = $conexao->conectar();
+                $result = mysqli_query($conn, $sql);
+                $dados = mysqli_fetch_assoc($result);
 
+                if ($dados['total'] != null) {
+                    return $dados['total'];
+                } else {
+                    return 0;
+                }
+            } catch (Exception $erro) {
+                return 0;
             }
-            catch(Exception $erro){
-                return "<br><br>Algo deu errado!<br><br>$erro";
-            }
+        }
+
+        public function realizarLoginAdmin(Conexao $conexao,
+                                           string $nome,
+                                           string $senha)
+        {
+                try
+                {
+                    $conn = $conexao->conectar();//conectando com o BD
+                    $sql = "select * from administrador where nome = '$nome' and senha = '$senha'";//Comando para o BD
+                    $result = mysqli_query($conn,$sql);//Executar 
+
+                    if(mysqli_num_rows($result) > 0){
+                        $dados = mysqli_fetch_assoc($result);
+                        session_start();
+                        $_SESSION['admin_codigo'] = $dados['codigo'];
+                        $_SESSION['admin_nome'] = $dados['nome'];
+                        header('location:../painelAdmin.php');
+                        
+                    }
+                    return "<br><br>Usuário ou senha inválidos!";
+                }
+
+                catch(Exception $erro){
+                    echo "<br><br>Algo deu errado!<br><br>" .$erro;
+                }
         }
         
     }
+    
 
 ?>

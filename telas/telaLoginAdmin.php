@@ -1,53 +1,149 @@
 <?php
-namespace Loja\Projeto\Telas;
+    namespace Loja\Projeto\Telas;
 
-    require_once('../DAO/Conexao.php');
-    require_once('../DAO/admin/loginAdmin.php');
+    require_once('../DAO/conexao.php');
+    require_once('../DAO/consultar.php');
+
     use Loja\Projeto\DAO\Conexao;
-    use Loja\Projeto\DAO\Admin\Consultar\ConsultarAdmin;
+    use Loja\Projeto\DAO\Consultar;
 
     $conexao = new Conexao();
-    $consultar = new ConsultarAdmin();
+    $consultar = new Consultar();
     $mensagem = "";
-?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin</title>
-</head>
-<body>
-    <h1>Login Admin</h1>
-    <form method="POST">
+    if (isset($_POST['nome'])) {
 
-        <label>Nome: </label>
-        <input type = "text" id="nome" name="nome"/><br><br>
+        if (!empty($_POST['nome']) && !empty($_POST['senha'])) {
 
-        <label>Senha: </label>
-        <input type = "text" id="senha" name="senha"/><br><br>
+            $nome = $_POST['nome'];
+            $senha = $_POST['senha'];
 
-        <button type="submit">Entrar
-            <?php
-                if(isset($_POST['nome'])){
-                    $nome = $_POST['nome']; 
-                    $senha = $_POST['senha'];
+            $mensagem = $consultar->realizarLoginAdmin($conexao, $nome, $senha);
 
-                    $mensagem = $consultar->realizarLoginAdmin($conexao,$nome,$senha);
-                }
-            ?>
-        </button>
-    </form>
-
-<?php
-  if(isset($_POST['nome'])){
-        echo $mensagem;
-    }else{
-        echo "Preencha os campos!";
+        } else {
+            $mensagem = "Preencha os campos!";
+        }
     }
 ?>
 
-    <button><a href="../index.php">Voltar</a></button>
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 25px;
+            background-color: #1c1c1c;
+            border: 1px solid #444;
+            border-radius: 12px;
+        }
+
+        .login-card h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            user-select: none;
+            cursor: default;
+        }
+
+        .mensagem {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <form method="POST" class="d-flex flex-column gap-3">
+
+            <h1>Login Admin</h1>
+
+            <div>
+                <label for="inputUsuario" class="form-label">
+                    usuário
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="inputUsuario"
+                       name="nome"
+                       placeholder="Nome de usuário"
+                       required>
+            </div>
+
+            <div>
+                <label for="inputSenha" class="form-label">
+                    senha
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="inputSenha"
+                       name="senha"
+                       placeholder="Senha"
+                       required>
+            </div>
+
+            <div class="vstack gap-2">
+
+                <button type="submit" class="btn btn-dark">
+                    Entrar
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="mensagem">
+
+            <?php
+                if (isset($_POST['nome'])) {
+                    echo $mensagem;
+                }
+            ?>
+
+        </div>
+
+        <a href="../index.php" class="btn btn-outline-secondary w-100 voltar">
+            Voltar
+        </a>
+
+    </div>
+
 </body>
 </html>

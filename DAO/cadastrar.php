@@ -75,7 +75,7 @@
                     $result = mysqli_query($conn,$sql);//Executar 
 
                     if($result){
-                        return "<br><br>Cadastrado com Sucesso!";
+                        return "Produto Cadastrado com Sucesso!";
                     }
                     return "<br><br>Não Cadastrado";
                 }
@@ -84,5 +84,30 @@
                     echo "<br><br>Algo deu errado!<br><br>" .$erro;
                 }
         }       
+    
+
+        public function cadastrarEstoque(Conexao $conexao,
+                                                string $tamanho,
+                                                int $qtde,
+                                                int $produto_codigo)
+        {
+                        try
+                        {
+                            $conn = $conexao->conectar();
+                            $sql = "insert into estoque(codigo,tamanho,qtde,produto_codigo) 
+                                    values('','$tamanho','$qtde','$produto_codigo')";
+                            $result = mysqli_query($conn,$sql);//Executar 
+
+                            if($result){
+                                return "<br><br>Cadastrado com Sucesso!";
+                            }
+                            return "<br><br>Não Cadastrado";
+                        }
+
+                        catch(Exception $erro){
+                            echo "<br><br>Algo deu errado!<br><br>" .$erro;
+                        }
+        }
+
     }
 ?>
