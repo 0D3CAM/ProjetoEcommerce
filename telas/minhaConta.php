@@ -19,13 +19,11 @@
     $asaasToken = '$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OmUzZDQ5YmE1LTMzZGYtNDNkNC04ZThiLWZmMzc3MTlhMmIxODo6JGFhY2hfMmJkM2FjYTctNjUzZS00NTM5LThlNDQtODAyNzE4MzQzODll';
     $msgConta   = "";
 
-    // 1. Buscar dados do cliente logado
     $nomeSessao = $_SESSION['nome'];
     $resCli = mysqli_query($conn, "SELECT * FROM cliente WHERE nome = '$nomeSessao'");
     $cliente = mysqli_fetch_assoc($resCli);
     $clienteCodigo = (int) $cliente['codigo'];
 
-    // 2. Salvar edição dos dados do usuário usando o DAO Atualizar
     if (isset($_POST['btn_salvar_dados'])) {
         $novoNome     = trim($_POST['nome']);
         $novoEmail    = trim($_POST['email']);
@@ -52,7 +50,6 @@
         $msgConta = "<div class='alert alert-success py-2 small'>Dados atualizados com sucesso!</div>";
     }
 
-    // 3. Salvar ou atualizar endereço
     if (isset($_POST['btn_salvar_endereco'])) {
         $cep         = $_POST['cep'];
         $logradouro  = $_POST['logradouro'];
@@ -69,7 +66,6 @@
         $msgConta = "<div class='alert alert-success py-2 small'>Endereço atualizado com sucesso!</div>";
     }
 
-    // 4. Confirmar recebimento do pedido pelo cliente
 if (isset($_POST['btn_confirmar_entrega'])) {
         $codConfirmar = (int) $_POST['codigo_pedido'];
         $resCheck = mysqli_query($conn, "SELECT status FROM pedido WHERE codigo = '$codConfirmar' AND cliente_codigo = '$clienteCodigo'");
@@ -83,11 +79,9 @@ if (isset($_POST['btn_confirmar_entrega'])) {
         }
     }
 
-    // 5. Buscar último endereço salvo
     $resEnd = mysqli_query($conn, "SELECT * FROM endereco WHERE cliente_codigo = '$clienteCodigo' ORDER BY codigo DESC LIMIT 1");
     $endereco = mysqli_fetch_assoc($resEnd);
 
-    // 6. Buscar pedidos do cliente com o endereço de entrega de cada um
     $sqlPedidos = "SELECT p.*, e.logradouro, e.numero, e.bairro, e.cidade, e.estado, e.cep
                    FROM pedido p
                    LEFT JOIN endereco e ON p.endereco_codigo = e.codigo
@@ -245,7 +239,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
                             $codPed      = $ped['codigo'];
                             $statusAtual = $ped['status'];
 
-                            // Sincroniza status com o Asaas se ainda estiver Pendente
                             if ($statusAtual == 'Pendente' && !empty($ped['mpID'])) {
                                 $ch = curl_init("https://sandbox.asaas.com/api/v3/payments/" . $ped['mpID']);
                                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -262,7 +255,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
                                 }
                             }
 
-                            // Define quais etapas do frete estão concluídas
                             $passo1 = true;
                             $passo2 = ($statusAtual == 'Pago' || $statusAtual == 'Preparando' || $statusAtual == 'Enviado' || $statusAtual == 'Entregue');
                             $passo3 = ($statusAtual == 'Enviado' || $statusAtual == 'Entregue');
@@ -296,7 +288,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
                                 <?php } ?>
                             </div>
 
-                            <!-- LINHA DO TEMPO DO FRETE -->
                             <div class="etapa-frete border-top border-bottom py-3">
                                 <div class="etapa-passo <?php if ($passo1) echo 'ativo'; ?>">
                                     <div class="etapa-bolinha"><i class="bi bi-bag-check"></i></div>
@@ -316,7 +307,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
                                 </div>
                             </div>
 
-                            <!-- Endereço de destino desse pedido -->
                             <?php if (!empty($ped['logradouro'])) { ?>
                                 <div class="small text-muted mb-2">
                                     <i class="bi bi-geo-alt me-1"></i>
@@ -325,7 +315,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
                                 </div>
                             <?php } ?>
 
-                            <!-- Itens -->
                             <div class="bg-light rounded p-3 my-2">
                                 <?php while ($it = mysqli_fetch_assoc($resItens)) { ?>
                                     <div class="d-flex justify-content-between small mb-1">
@@ -374,7 +363,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
     </div>
 </div>
 
-<!-- MODAL EDITAR DADOS PESSOAIS -->
 <div class="modal fade" id="modalEditarDados" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" class="modal-content">
@@ -408,7 +396,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
     </div>
 </div>
 
-<!-- MODAL EDITAR ENDEREÇO -->
 <div class="modal fade" id="modalEditarEndereco" tabindex="-1">
     <div class="modal-dialog">
         <form method="POST" class="modal-content">

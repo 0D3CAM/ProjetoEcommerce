@@ -14,7 +14,6 @@
     $conexao = new Conexao();
     $conn = $conexao->conectar();
 
-    // --- LÓGICA DE CUPONS ---
     $msgCupom = "";
 
     if (isset($_POST['btn_cupom'])) {
@@ -42,7 +41,6 @@
     }
 
     $resCupons = mysqli_query($conn, "SELECT * FROM cupom ORDER BY codigo DESC");
-    // ------------------------
 
     $dataInicio = "";
     $dataFim = "";
@@ -201,7 +199,6 @@
                 </div>
             </div>
 
-            <!-- CARD DE CUPONS DE DESCONTO -->
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <h5 class="fw-bold mb-0">Cupons de Desconto</h5>

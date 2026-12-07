@@ -61,7 +61,6 @@
         $valorTotal += $item['preco'] * $item['qtde'];
     }
 
-    // Filtro de busca e categoria direto no MySQL
     $busca     = isset($_GET['busca']) ? trim($_GET['busca']) : '';
     $categoria = isset($_GET['categoria']) ? trim($_GET['categoria']) : '';
 
