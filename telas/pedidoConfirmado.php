@@ -21,12 +21,10 @@
     $linkFatura   = $_GET['fatura'] ?? '';
     $asaasToken   = 'SUA_CHAVE_API_ASAAS_AQUI';
 
-    // 1. Busca os dados do pedido
     $sqlPedido = "SELECT * FROM pedido WHERE codigo = '$pedidoCodigo'";
     $resPedido = mysqli_query($conn, $sqlPedido);
     $pedido    = mysqli_fetch_assoc($resPedido);
 
-    // 2. Se ainda estiver Pendente, consulta o Asaas para ver se já foi pago
     if ($pedido['status'] == 'Pendente' && !empty($pedido['mpID'])) {
         $ch = curl_init("https://sandbox.asaas.com/api/v3/payments/" . $pedido['mpID']);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -45,7 +43,6 @@
 
     $tokenPedido = "VTX-" . $pedido['codigo'];
 
-    // 3. Busca os itens comprados (sem p.imagem)
     $sqlItens = "SELECT i.qtde, i.precoUnitario, i.tamanho, p.nome
                  FROM itensPedido i
                  INNER JOIN produto p ON i.produto_codigo = p.codigo
@@ -93,7 +90,6 @@
 <div class="container px-3">
     <div class="recibo-box shadow-sm">
 
-        <!-- Cabeçalho -->
         <div class="d-flex align-items-center gap-3 mb-4">
             <i class="bi bi-check-circle-fill text-success" style="font-size: 42px;"></i>
             <div>
@@ -102,7 +98,6 @@
             </div>
         </div>
 
-        <!-- Bloco do Token / Status -->
         <div class="codigo-box d-flex justify-content-between align-items-center mb-4">
             <div>
                 <span class="text-muted small d-block">Token de acompanhamento</span>
@@ -119,7 +114,6 @@
             </div>
         </div>
 
-        <!-- Lista de itens -->
         <h6 class="fw-bold text-uppercase small text-muted mb-3">Itens do pedido</h6>
 
         <div class="bg-light rounded p-3 mb-3">

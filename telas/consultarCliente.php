@@ -18,13 +18,11 @@
 
     $resultadoExcluir = "";
 
-    // EXCLUIR CLIENTE
     if (isset($_POST['codigoExcluir'])) {
         $codigoExcluir = (int) $_POST['codigoExcluir'];
         $resultadoExcluir = $excluir->excluirCliente($conexao, $codigoExcluir);
     }
 
-    // BUSCA RÁPIDA OU LISTAGEM GERAL
     $conn = $conexao->conectar();
     $busca = "";
 

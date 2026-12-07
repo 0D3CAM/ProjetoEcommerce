@@ -18,7 +18,6 @@
 
     $resultadoAtualizar = "";
 
-    // MARCAR COMO ENVIADO
     if (isset($_POST['codigo'])) {
         $codigo = (int) $_POST['codigo'];
 

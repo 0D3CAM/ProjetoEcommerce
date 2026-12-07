@@ -208,7 +208,6 @@
     </div>
 </nav>
 
-<!-- POP-UP DO CARRINHO -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="popupCarrinho">
     <div class="offcanvas-header bg-dark text-white">
         <h5 class="offcanvas-title fw-bold">

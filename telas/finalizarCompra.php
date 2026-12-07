@@ -20,13 +20,11 @@
     $conexao = new Conexao();
     $conn = $conexao->conectar();
 
-    // 1. Buscar dados do cliente logado
     $nomeSessao = $_SESSION['nome'];
     $resCli = mysqli_query($conn, "SELECT * FROM cliente WHERE nome = '$nomeSessao'");
     $cliente = mysqli_fetch_assoc($resCli);
     $clienteCodigo = $cliente['codigo'];
 
-    // 2. Buscar endereço salvo do cliente (se já tiver)
     $cep = "";
     $logradouro = "";
     $numero = "";
@@ -47,7 +45,6 @@
         $estado      = $endereco['estado'];
     }
 
-    // 3. Calcular Subtotal e quantidade de peças do carrinho
     $subtotal = 0;
     $qtdPecas = 0;
     foreach ($_SESSION['carrinho'] as $item) {
@@ -55,7 +52,6 @@
         $qtdPecas += $item['qtde'];
     }
 
-    // Função simples para calcular frete real por Estado + quantidade de peças
     function calcularFretePorEstado($uf, $pecas) {
         $adicional = ($pecas - 1) * 3.00;
 
@@ -77,7 +73,6 @@
     $msgCupom = "";
     $cupomFreteGratis = false;
 
-    // 4. Aplicar ou Remover Múltiplos Cupons
     if (!isset($_SESSION['cupons'])) {
         $_SESSION['cupons'] = [];
     }
@@ -125,7 +120,6 @@
     $totalFinal = ($subtotal - $desconto) + $frete;
     $erroPagamento = "";
 
-    // 5. Processar Pagamento no Asaas Sandbox e Gravar Pedido
     if (isset($_POST['btn_finalizar'])) {
         $cep         = $_POST['cep'];
         $logradouro  = $_POST['logradouro'];
@@ -137,7 +131,6 @@
         $cpfLimpo    = preg_replace('/\D/', '', $_POST['cpf']);
         $formaPag    = $_POST['forma_pagamento']; // CREDIT_CARD, PIX ou BOLETO
 
-        // Trata o telefone digitado para ter exatamente 11 dígitos (DDD + 9 dígitos)
         $telLimpo = preg_replace('/\D/', '', $_POST['telefone']);
         if (strlen($telLimpo) == 13 && substr($telLimpo, 0, 2) == '55') {
             $telLimpo = substr($telLimpo, 2);
@@ -153,10 +146,9 @@
         }
         $totalFinal = ($subtotal - $desconto) + $freteFinal;
 
-        // --- CHAMADA API ASAAS SANDBOX ---
+        //API ASAAS 
         $asaasToken = '$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OmUzZDQ5YmE1LTMzZGYtNDNkNC04ZThiLWZmMzc3MTlhMmIxODo6JGFhY2hfMmJkM2FjYTctNjUzZS00NTM5LThlNDQtODAyNzE4MzQzODll';
 
-        // Passo A: Criar cliente no Asaas Sandbox
         $dadosClienteAsaas = [
             "name"        => $cliente['nome'],
             "email"       => $cliente['email'],
@@ -179,7 +171,6 @@
         if (isset($resClienteAsaas['id'])) {
             $asaasCustomerId = $resClienteAsaas['id'];
 
-            // Passo B: Criar cobrança no Asaas Sandbox
             $dadosCobranca = [
                 "customer"    => $asaasCustomerId,
                 "billingType" => $formaPag,
@@ -188,7 +179,6 @@
                 "description" => "Pedido Loja Vortex - Cliente " . $cliente['nome']
             ];
 
-            // Se escolheu Cartão de Crédito, envia os dados do cartão
             if ($formaPag == 'CREDIT_CARD') {
                 $validade = explode('/', $_POST['cartao_validade']);
                 $mesExp   = trim($validade[0]);
@@ -230,14 +220,12 @@
                 $idTransacao = $resPagamentoAsaas['id'];
                 $linkFatura  = urlencode($resPagamentoAsaas['invoiceUrl'] ?? '');
 
-                // Status no banco: Cartão no Sandbox já confirma na hora
                 if ($resPagamentoAsaas['status'] == 'CONFIRMED' || $resPagamentoAsaas['status'] == 'RECEIVED') {
                     $statusPedido = "Pago";
                 } else {
                     $statusPedido = "Pendente";
                 }
 
-                // Salva endereço vinculado ao usuário se marcou o checkbox, ou avulso se desmarcou
                 if (isset($_POST['salvar_endereco'])) {
                     $sqlEnd = "INSERT INTO endereco (logradouro, numero, cep, complemento, bairro, cidade, estado, cliente_codigo)
                                VALUES ('$logradouro', '$numero', '$cep', '$complemento', '$bairro', '$cidade', '$estado', '$clienteCodigo')";
@@ -251,7 +239,6 @@
                 $rowEnd = mysqli_fetch_assoc($resUltEnd);
                 $enderecoCodigo = $rowEnd['ultimo'];
 
-                // Grava o pedido
                 $dataPedido = date('Y-m-d H:i:s');
                 if (!empty($_SESSION['cupons'])) {
                     $primeiroCupom = reset($_SESSION['cupons']);
@@ -268,7 +255,6 @@
                 $rowPed = mysqli_fetch_assoc($resUltPed);
                 $pedidoCodigo = $rowPed['ultimo'];
 
-                // Grava os itens e dá baixa no estoque
                 foreach ($_SESSION['carrinho'] as $item) {
                     $prodCod = $item['codigo'];
                     $qtde    = $item['qtde'];
@@ -365,7 +351,6 @@
 <div class="container-fluid">
     <div class="row">
 
-        <!-- COLUNA ESQUERDA -->
         <div class="col-lg-7 py-5 px-4 px-md-5">
             <div class="mx-auto" style="max-width: 580px;">
 
@@ -490,7 +475,6 @@
                             <span class="badge bg-primary">VISA / MASTER</span>
                         </label>
 
-                        <!-- Campos do Cartão de Crédito -->
                         <div id="box-cartao" class="border rounded p-3 mb-2 bg-light">
                             <div class="row g-2">
                                 <div class="col-12">
@@ -533,7 +517,6 @@
             </div>
         </div>
 
-        <!-- COLUNA DIREITA -->
         <div class="col-lg-5 coluna-resumo py-5 px-4 px-md-5">
             <div style="max-width: 440px;">
 
@@ -557,7 +540,6 @@
 
                 <hr class="my-4">
 
-                <!-- Formulário de Múltiplos Cupons + Etiquetas com Xzinho -->
                 <form method="POST" class="mb-4">
                     <div class="d-flex gap-2">
                         <input type="text" name="codigo_cupom" class="form-control text-uppercase" placeholder="Código de desconto">

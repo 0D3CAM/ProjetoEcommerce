@@ -176,7 +176,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
 
     <div class="row g-4 align-items-start">
 
-        <!-- COLUNA ESQUERDA: PERFIL + BOTÕES DE EDITAR -->
         <div class="col-lg-4">
             <div class="sidebar-perfil">
                 <div class="d-flex align-items-center gap-3 mb-4">
@@ -221,7 +220,6 @@ if (isset($_POST['btn_confirmar_entrega'])) {
             </div>
         </div>
 
-        <!-- COLUNA DIREITA: PEDIDOS + ACOMPANHAMENTO DE FRETE -->
         <div class="col-lg-8">
             <div class="card-pedidos">
                 <h5 class="fw-bold mb-1">Meus Pedidos e Rastreio</h5>

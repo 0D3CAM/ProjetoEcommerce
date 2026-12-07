@@ -22,7 +22,6 @@
     $abrirCarrinho = false;
     $avisoEstoque  = "";
 
-    // Alterar quantidade ou remover item dentro do pop-up
     if (isset($_POST['acao_carrinho'], $_POST['chave'])) {
         $chave = $_POST['chave'];
 
@@ -60,7 +59,6 @@
         $valorTotal += $item['preco'] * $item['qtde'];
     }
 
-    // Filtro de pesquisa, categoria e "Ver todos"
     $busca     = isset($_GET['busca']) ? trim($_GET['busca']) : '';
     $categoria = isset($_GET['categoria']) ? trim($_GET['categoria']) : '';
     $verTodos  = isset($_GET['todos']);
@@ -197,7 +195,6 @@
     </div>
 </nav>
 
-<!-- POP-UP DO CARRINHO (OFFCANVAS LATERAL) -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="popupCarrinho">
     <div class="offcanvas-header bg-dark text-white">
         <h5 class="offcanvas-title fw-bold">

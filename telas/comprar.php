@@ -28,7 +28,6 @@
     $abrirCarrinho = false;
     $avisoEstoque  = "";
 
-    // Adicionar item ao carrinho (validando estoque real)
     if (isset($_POST['tamanho'])) {
         $tamanhoEscolhido = $_POST['tamanho'];
         $chave = $codigo . "_" . $tamanhoEscolhido;
@@ -61,7 +60,6 @@
         }
     }
 
-    // Alterar quantidade ou remover item dentro do pop-up (validando limite do estoque no botão +)
     if (isset($_POST['acao_carrinho'], $_POST['chave'])) {
         $chave = $_POST['chave'];
 
@@ -99,7 +97,6 @@
         $valorTotal += $item['preco'] * $item['qtde'];
     }
 
-    // Busca todos os tamanhos do produto (inclusive os zerados, para bloquear)
     $sqlEstoque = "SELECT * FROM estoque WHERE produto_codigo = '$codigo'";
     $resEstoque = mysqli_query($conn, $sqlEstoque);
 
@@ -204,7 +201,6 @@
     </div>
 </nav>
 
-<!-- POP-UP DO CARRINHO (OFFCANVAS LATERAL) -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="popupCarrinho">
     <div class="offcanvas-header bg-dark text-white">
         <h5 class="offcanvas-title fw-bold">
